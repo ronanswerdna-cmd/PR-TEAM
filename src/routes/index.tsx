@@ -25,6 +25,12 @@ function Dashboard() {
   const [bot, dispatch] = useReducer(botReducer, initialBot);
   const [osd, setOsd] = useState(false);
   const [ready, setReady] = useState(false);
+    const [booting, setBooting] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setBooting(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, []);
   const [logs, setLogs] = useState<LogLine[]>([{ time: '— — : — — : — —', tag: 'SYS', text: 'PR TEAM prêt. En attente de démarrage.' }]);
   const journal = useRef<HTMLDivElement>(null);
   const isNative = isAndroidNative();
@@ -102,6 +108,19 @@ function Dashboard() {
       {(!running && !cooldown) ? <button className={compact ? 'icon-button primary-icon' : 'start-button'} onClick={start} disabled={!ready} aria-label={compact ? 'Démarrer depuis l’OSD' : undefined}><Play size={compact ? 16 : 18} fill="currentColor" />{!compact && (paused ? 'Reprendre l’automatisation' : 'Démarrer l’automatisation')}</button> : <button className={compact ? 'icon-button' : 'pause-button'} onClick={pause} disabled={cooldown} aria-label={compact ? 'Mettre en pause depuis l’OSD' : undefined}><Pause size={compact ? 16 : 18} />{!compact && (cooldown ? `Pause ${Math.floor(bot.cooldown / 60)}:${String(bot.cooldown % 60).padStart(2, '0')}` : 'Pause')}</button>}
       {(compact || bot.status !== 'idle') && <button className={compact ? 'icon-button stop-icon' : 'stop-button'} onClick={stop} aria-label={compact ? 'Arrêter depuis l’OSD' : undefined}><Square size={compact ? 14 : 16} fill="currentColor" />{!compact && 'Arrêter'}</button>}
     </div>;
+  }
+    if (booting) {
+    return (
+      <div className="boot-screen">
+        <img className="boot-logo" src="/pr-team-logo.png" alt="Logo PR TEAM" />
+        <div className="boot-title">PR TEAM<span>.</span></div>
+        <div className="boot-sub">INITIALISATION DU PILOTE</div>
+        <div className="boot-bar-track">
+          <div className="boot-bar-fill" />
+        </div>
+        <div className="boot-status">CALIBRAGE DU SYSTÈME EN COURS...</div>
+      </div>
+    );
   }
   return <div className="app-shell">
     <header className="topbar"><div className="topbar-inner"><Link to="/" search={{}} className="brand" aria-label="PR TEAM, accueil"><img className="brand-symbol" src={teamLogo.url} alt="Logo PR TEAM" width={42} height={42} /><span>PR TEAM<span className="brand-dot">.</span></span></Link><div className="topbar-right"><span className="topbar-note">MICRO-TASK AUTOMATION</span><span className="version">v.1.0</span></div></div></header>
