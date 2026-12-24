@@ -29,6 +29,17 @@ jobs:
           npm run build
           npx cap sync android
 
+      - name: Corriger le fond de l'icône Android
+        run: |
+          mkdir -p android/app/src/main/res/values
+          cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#0D0E11</color>
+          </resources>
+          EOF
+          sed -i 's/@mipmap\/ic_launcher_background/@color\/ic_launcher_background/g' android/app/src/main/res/mipmap-anydpi-v26/*.xml || true
+
       - name: Rendre gradlew exécutable
         run: chmod +x android/gradlew
 
