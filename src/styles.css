@@ -54,161 +54,22 @@ button { transition: background .15s, border-color .15s; }
 .action-controls { display: flex; gap: 10px; }.action-controls button { border: 0; border-radius: 5px; height: 46px; display: flex; gap: 10px; align-items: center; justify-content: center; flex: 1; font-size: 12px; font-weight: 600; }.start-button { background: var(--primary); color: var(--primary-foreground); }.start-button:hover { background: #D94E00; }.pause-button { color: var(--background); background: var(--amber); }.stop-button { color: var(--foreground); background: var(--destructive); }.safety-note { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted-foreground); font-size: 9px; margin-top: 13px; }
 .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }.metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; }.metric-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted-foreground); margin-bottom: 22px; }.metric-icon { height: 34px; width: 34px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 6px; }.metric-success .metric-icon { color: var(--success); background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.25); }.metric-value { font-family: var(--font-mono); font-size: 27px; line-height: 1.2; font-weight: 500; letter-spacing: -1px; }.metric-value span { color: var(--muted-foreground); font-size: 21px; }.metric-success .metric-value { color: var(--success); }.metric-card p { margin: 7px 0 16px; color: var(--muted-foreground); font-size: 11px; }.metric-foot { font-size: 8px; color: var(--muted-foreground); font-family: var(--font-mono); letter-spacing: .65px; margin-top: auto; }
 .sequence-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-top: 24px; overflow: hidden; }.sequence-heading { display: flex; align-items: center; justify-content: space-between; padding: 23px 25px 19px; }.section-title { display: flex; align-items: center; gap: 10px; }.section-title>svg { color: var(--primary); }h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.4px; }.sequence-heading p { margin: 6px 0 0 28px; color: var(--muted-foreground); font-size: 11px; }.small-tag { font-family: var(--font-mono); border: 1px solid var(--border); border-radius: 4px; padding: 5px 7px; font-size: 9px; color: var(--muted-foreground); letter-spacing: .5px; }.steps-list { list-style: none; padding: 0 25px; margin: 0; }.steps-list li { position: relative; min-height: 51px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); }.steps-list li:last-child { border: 0; }.step-number { width: 26px; height: 26px; border: 1px solid var(--border); background: var(--secondary); border-radius: 4px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); flex-shrink: 0; }.step-text { display: flex; align-items: center; gap: 11px; min-width: 0; font-size: 12px; }.step-text>svg { color: var(--muted-foreground); flex-shrink: 0; }.step-detail { color: var(--muted-foreground); font-size: 11px; }.step-trailing { margin-left: auto; display: flex; color: var(--muted-foreground); flex-shrink: 0; }.step-tick { width: 4px; height: 4px; background: var(--border); border-radius: 50%; }.wait-label,.step-running { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 9px; }.step-active .step-number { background: var(--primary); border-color: var(--primary); color: var(--foreground); }.step-active .step-text>span:first-child,.step-active .step-trailing { color: var(--primary); }.step-done .step-number,.step-done .step-trailing { color: var(--success); }.sequence-footer { display: flex; align-items: center; gap: 8px; background: #121418; color: var(--muted-foreground); font-size: 10px; border-top: 1px solid var(--border); padding: 15px 25px; margin-top: 9px; }.calibrated { margin-left: auto; font-family: var(--font-mono); font-size: 8px; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }.calibrated .status-dot { width: 4px; height: 4px; }.bottom-info { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }.bottom-info>div { display: flex; align-items: center; gap: 7px; font-size: 10px; }.bottom-info>div>svg { color: var(--muted-foreground); }.bottom-info button { background: none; color: var(--primary); border: none; display: flex; align-items: center; gap: 6px; font-size: 10px; }.page-footer { border-top: 1px solid var(--border); padding-top: 22px; color: var(--muted-foreground); font-family: var(--font-mono); font-size: 8px; letter-spacing: .8px; display: flex; align-items: center; justify-content: space-between; }.page-footer>span:last-child { display: flex; align-items: center; gap: 5px; letter-spacing: 0; font-family: var(--font-sans); font-size: 10px; }.page-footer strong { color: var(--foreground); font-weight: 500; }.footer-divider { margin: 0 9px; color: var(--border); }
-.bottom-nav { height: 68px; position: fixed; bottom: 0; left: 0; right: 0; border-top: 1px solid var(--border); background: var(--background); display: flex; align-items: center; justify-content: center; z-index: 20; }.bottom-nav>div { display: flex; height: 100%; gap: 8px; }.bottom-nav a { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 152px; color: var(--muted-foreground); font-size: 12px; }.bottom-nav a.nav-active { color: var(--primary); }.nav-indicator { position: absolute; height: 2px; background: var(--primary); top: -1px; left: 28px; right: 28px; }.nav-system { position: absolute; right: 32px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 1px; color: var(--muted-foreground); display: flex; gap: 7px; align-items: center; }.nav-system .status-dot { width: 4px; height: 4px; }
+.bottom-nav { height: 68px; position: fixed; bottom: 0; left: 0; right: 0; border-top: 1px solid var(--border); background: var(--background); display: flex; align-items: center; justify-content: center; z-index: 20; }.bottom-nav>div { display: flex; height: 100%; gap: 8px; width: 100%; }.bottom-nav a { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 152px; color: var(--muted-foreground); font-size: 12px; }.bottom-nav a.nav-active { color: var(--primary); }.nav-indicator { position: absolute; height: 2px; background: var(--primary); top: -1px; left: 18px; right: 18px; }.nav-system { position: absolute; right: 32px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 1px; color: var(--muted-foreground); display: flex; gap: 7px; align-items: center; }.nav-system .status-dot { width: 4px; height: 4px; }
 .osd { position: fixed; z-index: 40; top: 92px; right: 24px; width: 410px; border: 1px solid var(--primary); border-radius: 7px; background: var(--card); overflow: hidden; }.osd-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 13px; border-bottom: 1px solid var(--border); }.osd-header>div { display: flex; align-items: center; gap: 8px; }.osd-header strong { font-family: var(--font-mono); font-size: 12px; }.osd-header strong span { color: var(--primary); }.osd-controls { display: flex; gap: 4px; }.icon-button { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 3px; background: var(--secondary); color: var(--amber); }.osd-header>div>button { color: var(--muted-foreground); }.primary-icon { color: var(--primary); }.stop-icon { color: var(--destructive); }.osd-metrics { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; padding: 15px 13px; border-bottom: 1px solid var(--border); }.osd-metrics>div { font-family: var(--font-mono); font-size: 8px; color: var(--muted-foreground); border-right: 1px solid var(--border); padding-left: 10px; }.osd-metrics>div:first-child { padding-left: 0; }.osd-metrics>div:last-child { border: 0; }.osd-metrics strong { display: block; font-size: 15px; font-weight: 500; margin-top: 6px; color: var(--foreground); }.osd-metrics>div:first-child strong { color: var(--primary); }.osd-step { padding: 14px 13px 9px; font-family: var(--font-mono); font-size: 10px; }.osd-step>span:first-child { color: var(--primary); }.osd-state { display: block; margin-top: 8px; color: var(--muted-foreground); font-size: 9px; }.osd-target { padding: 0 13px 14px; display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 8px; color: var(--muted-foreground); }.osd-target span { margin-left: auto; color: var(--foreground); }.terminal-title { padding: 10px 13px; font-family: var(--font-mono); color: var(--muted-foreground); font-size: 8px; display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--border); background: var(--terminal); }.terminal-title>span { margin-left: auto; color: var(--primary); font-size: 7px; }.terminal-log { height: 168px; overflow-y: auto; background: var(--terminal); padding: 4px 13px 12px; font-family: var(--font-mono); font-size: 9px; line-height: 1.8; scrollbar-width: thin; }.terminal-log>div { display: flex; gap: 6px; margin-bottom: 7px; }.terminal-log time { color: var(--muted-foreground); flex-shrink: 0; font-size: 8px; padding-top: 1px; }.log-tag { color: var(--primary); flex-shrink: 0; }.log-success { color: var(--success); flex-shrink: 0; }.osd-footer { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 7px; color: var(--muted-foreground); padding: 10px 13px; border-top: 1px solid var(--border); }.osd-footer>span:last-child { margin-left: auto; }.tutorial-page { background: var(--card); border: 1px solid var(--border); padding: 26px; border-radius: 10px; min-height: 530px; margin-bottom: 30px; }.tutorial-page .small-tag { margin-left: auto; }.tutorial-intro { color: var(--muted-foreground); margin: 12px 0 25px; }.tutorial-page [data-slot=accordion-content] { color: var(--muted-foreground); }.tutorial-cta { display: flex; gap: 8px; align-items: center; border: 1px solid var(--primary); color: var(--primary); background: var(--background); padding: 10px 15px; border-radius: 4px; margin-top: 16px; }.tutorial-warning { border: 1px solid var(--border); margin-top: 30px; padding: 18px; display: flex; align-items: center; gap: 14px; border-radius: 6px; }.tutorial-warning>svg { color: var(--success); }.tutorial-warning p { margin: 0; line-height: 1.8; font-size: 12px; }.tutorial-warning span { color: var(--muted-foreground); }
+.boot-screen { position: fixed; inset: 0; z-index: 9999; background: #0D0E11; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.boot-logo { width: 96px; height: 96px; object-fit: contain; margin-bottom: 20px; }
+.boot-title { font-size: 26px; font-weight: 700; letter-spacing: -1px; margin: 0 0 6px; color: #F3F4F6; }
+.boot-title span { color: #F25C05; }
+.boot-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: #8B92A5; margin-bottom: 28px; }
+.boot-bar-track { width: 220px; height: 4px; background: #262932; border-radius: 2px; overflow: hidden; margin-bottom: 12px; }
+.boot-bar-fill { height: 100%; background: #F25C05; animation: bootFill 4s linear forwards; }
+.boot-status { font-family: var(--font-mono); font-size: 9px; color: #10B981; letter-spacing: 1px; }
+@keyframes bootFill { from { width: 0%; } to { width: 100%; } }
+.browser-viewport-bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #16181D; border-bottom: 1px solid #262932; font-family: var(--font-mono); font-size: 9px; color: #8B92A5; letter-spacing: 0.6px; }
+.bottom-nav-4 button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex: 1; min-width: 0; background: none; border: none; color: var(--muted-foreground); font-size: 10px; font-weight: 500; }
+.bottom-nav-4 button.nav-active { color: var(--primary); }
+.bottom-nav-4 .nav-indicator { left: 18px; right: 18px; }
 @media(min-width:1440px) { .workspace { padding-top: 40px; } }
 @media(max-width:1120px) { .workspace { margin: 0 28px; }.topbar-inner { padding: 0 28px; } }
-@media(max-width:760px) { .topbar { height: 65px; }.topbar-inner { padding: 0 20px; }.brand { font-size: 21px; }.topbar-note { display: none; }.workspace { margin: 0 20px; padding-top: 24px; padding-bottom: 103px; }.breadcrumb { font-size: 7px; gap: 5px; letter-spacing: .5px; }.simulation-label { font-size: 7px; }.page-heading { margin: 27px 0 24px; }.heading-left { gap: 10px; }.team-icon { width: 48px; height: 48px; }h1 { font-size: 27px; }.heading-left p { font-size: 9px; }.heading-actions { gap: 6px; }.brave-badge { padding: 9px; font-size: 10px; gap: 5px; }.overlay-button { padding: 9px; }.overlay-button>span,.overlay-button>svg:last-child { display: none; }.dashboard-grid { grid-template-columns: 1fr; gap: 16px; }.status-card { padding: 22px; }.verified-row { margin-top: 19px; }.estimated-line { font-size: 10px; }.metric-grid { gap: 12px; }.metric-card { padding: 19px; min-height: 163px; }.metric-top { margin-bottom: 18px; }.metric-value { font-size: 25px; }.metric-card p { margin-bottom: 13px; }.metric-foot { font-size: 7px; }.sequence-card { margin-top: 20px; }.sequence-heading { padding: 21px 18px 17px; }h2 { font-size: 15px; }.steps-list { padding: 0 18px; }.steps-list li { min-height: 63px; gap: 12px; }.step-text { display: grid; grid-template-columns: auto 13px; gap: 5px 8px; font-size: 11px; }.step-detail { grid-column: 1 / -1; font-size: 10px; }.step-text>svg { width: 11px; }.step-trailing { max-width: 63px; }.step-running { font-size: 7px; gap: 4px; }.sequence-footer { padding: 14px 18px; font-size: 9px; }.calibrated { display: none; }.bottom-info { align-items: start; padding: 20px 0; gap: 10px; }.bottom-info>div { flex-wrap: wrap; gap: 5px; line-height: 1.7; max-width: 230px; }.bottom-info>div .muted { display: none; }.bottom-info button { white-space: nowrap; }.page-footer { font-size: 6px; letter-spacing: .4px; }.page-footer>span:last-child { font-size: 9px; }.footer-divider { margin: 0 4px; }.nav-system { display: none; }.bottom-nav { height: calc(65px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }.bottom-nav>div { width: 100%; }.bottom-nav a { flex: 1; min-width: 0; }.nav-indicator { left: 55px; right: 55px; }.osd { top: 76px; right: 12px; width: min(410px,calc(100vw - 24px)); max-height: calc(100dvh - 155px); overflow-y: auto; }.osd-step { font-size: 9px; }.terminal-log { height: 155px; font-size: 8px; }.tutorial-page { padding: 20px; }.tutorial-page .small-tag { display: none; } }
+@media(max-width:760px) { .topbar { height: 65px; }.topbar-inner { padding: 0 20px; }.brand { font-size: 21px; }.topbar-note { display: none; }.workspace { margin: 0 20px; padding-top: 24px; padding-bottom: 103px; }.breadcrumb { font-size: 7px; gap: 5px; letter-spacing: .5px; }.simulation-label { font-size: 7px; }.page-heading { margin: 27px 0 24px; }.heading-left { gap: 10px; }.team-icon { width: 48px; height: 48px; }h1 { font-size: 27px; }.heading-left p { font-size: 9px; }.heading-actions { gap: 6px; }.brave-badge { padding: 9px; font-size: 10px; gap: 5px; }.overlay-button { padding: 9px; }.overlay-button>span,.overlay-button>svg:last-child { display: none; }.dashboard-grid { grid-template-columns: 1fr; gap: 16px; }.status-card { padding: 22px; }.verified-row { margin-top: 19px; }.estimated-line { font-size: 10px; }.metric-grid { gap: 12px; }.metric-card { padding: 19px; min-height: 163px; }.metric-top { margin-bottom: 18px; }.metric-value { font-size: 25px; }.metric-card p { margin-bottom: 13px; }.metric-foot { font-size: 7px; }.sequence-card { margin-top: 20px; }.sequence-heading { padding: 21px 18px 17px; }h2 { font-size: 15px; }.steps-list { padding: 0 18px; }.steps-list li { min-height: 63px; gap: 12px; }.step-text { display: grid; grid-template-columns: auto 13px; gap: 5px 8px; font-size: 11px; }.step-detail { grid-column: 1 / -1; font-size: 10px; }.step-text>svg { width: 11px; }.step-trailing { max-width: 63px; }.step-running { font-size: 7px; gap: 4px; }.sequence-footer { padding: 14px 18px; font-size: 9px; }.calibrated { display: none; }.bottom-info { align-items: start; padding: 20px 0; gap: 10px; }.bottom-info>div { flex-wrap: wrap; gap: 5px; line-height: 1.7; max-width: 230px; }.bottom-info>div .muted { display: none; }.bottom-info button { white-space: nowrap; }.page-footer { font-size: 6px; letter-spacing: .4px; }.page-footer>span:last-child { font-size: 9px; }.footer-divider { margin: 0 4px; }.nav-system { display: none; }.bottom-nav { height: calc(65px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }.osd { top: 76px; right: 12px; width: min(410px,calc(100vw - 24px)); max-height: calc(100dvh - 155px); overflow-y: auto; }.osd-step { font-size: 9px; }.terminal-log { height: 155px; font-size: 8px; }.tutorial-page { padding: 20px; }.tutorial-page .small-tag { display: none; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition: none !important; animation: none !important; } }
-/* Écran de chargement de 4 secondes au démarrage */
-.boot-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #0D0E11;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-}
-.boot-logo {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-  margin-bottom: 20px;
-}
-.boot-title {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -1px;
-  margin: 0 0 6px;
-  color: #F3F4F6;
-}
-.boot-title span {
-  color: #F25C05;
-}
-.boot-sub {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: #8B92A5;
-  margin-bottom: 28px;
-}
-.boot-bar-track {
-  width: 220px;
-  height: 4px;
-  background: #262932;
-  border-radius: 2px;
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-.boot-bar-fill {
-  height: 100%;
-  background: #F25C05;
-  animation: bootFill 4s linear forwards;
-}
-.boot-status {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  color: #10B981;
-  letter-spacing: 1px;
-}
-@keyframes bootFill {
-  from { width: 0%; }
-  to { width: 100%; }
- }
-        <footer className="page-footer">
-          <span>PR TEAM <span className="footer-divider">/</span> NATIVE ENGINE</span>
-          <span>créé par <strong>crypto mg</strong><ArrowDownLeft size={12} /></span>
-        </footer>
-      </main>
-    )}
-
-    <nav className="bottom-nav bottom-nav-4" aria-label="Navigation principale">
-      <div>
-        <button className={activeTab === 'console' ? 'nav-active' : ''} onClick={() => setActiveTab('console')}>
-          <SlidersHorizontal size={18} />
-          <span>Console</span>
-          {activeTab === 'console' && <span className="nav-indicator" />}
-        </button>
-        <button className={activeTab === 'prsocial' ? 'nav-active' : ''} onClick={() => setActiveTab('prsocial')}>
-          <Globe size={18} />
-          <span>PR.Social</span>
-          {activeTab === 'prsocial' && <span className="nav-indicator" />}
-        </button>
-        <button className={activeTab === 'instagram' ? 'nav-active' : ''} onClick={() => setActiveTab('instagram')}>
-          <Instagram size={18} />
-          <span>Instagram</span>
-          {activeTab === 'instagram' && <span className="nav-indicator" />}
-        </button>
-        <button className={activeTab === 'tutoriels' ? 'nav-active' : ''} onClick={() => setActiveTab('tutoriels')}>
-          <BookOpen size={18} />
-          <span>Guide</span>
-          {activeTab === 'tutoriels' && <span className="nav-indicator" />}
-        </button>
-      </div>
-    </nav>
-
-    {osd && (
-      <aside className="osd" aria-label="PR TEAM OSD">
-        <div className="osd-header">
-          <div>
-            <img className="osd-logo" src="/pr-team-logo.png" alt="Logo PR TEAM OSD" width={28} height={28} />
-            <span className="status-dot" />
-            <strong>PR TEAM <span>// OSD</span></strong>
-          </div>
-          <div>
-            {controls(true)}
-            <button className="icon-button" onClick={() => setOsd(false)} aria-label="Fermer l’OSD">
-              <X size={18} />
-            </button>
-          </div>
-        </div>
-        <div className="osd-metrics">
-          <div>SOLDE<strong>${displayBalance}</strong></div>
-          <div>VÉRIF.<strong>{displayVerified}</strong></div>
-          <div>BOUCLE<strong>{displayCycle}/50</strong></div>
-          <div>TAUX<strong>{displayRate}%</strong></div>
-        </div>
-        <div className="osd-step">
-          <span>ÉTAPE : [{currentStepIdx + 1}/8]</span> {isNative ? nativeStats.stepTitle : active.title}
-          <span className="osd-state">{status}</span>
-        </div>
-        <div className="osd-target">
-          <Crosshair size={12} />CIBLE <span>pr.social/tasks</span><ExternalLink size={11} />
-        </div>
-        <div className="terminal-title">
-          <Terminal size={12} />JOURNAL TEMPS RÉEL<span>{isNative ? 'NATIF' : 'APERÇU'}</span>
-        </div>
-        <div className="terminal-log" ref={journal} role="log" aria-label="Journal temps réel">
-          {logs.map((log, i) => (
-            <div key={`${i}-${log.time}`}>
-              <time>{log.time}</time>
-              <span className={log.tag === 'OK' ? 'log-success' : 'log-tag'}>[{log.tag}]</span>
-              <span>{log.text}</span>
-            </div>
-          ))}
-        </div>
-        <div className="osd-footer">
-          <span className="tiny-dot" /> SESSION LOCALE <span>PR TEAM / v.2.0</span>
-        </div>
-      </aside>
-    )}
-  </div>;
-}
-
-function Metric({ icon, value, label, foot, success = false }: { icon: React.ReactNode; value: React.ReactNode; label: string; foot: string; success?: boolean }) {
-  return (
-    <article className={`metric-card ${success ? 'metric-success' : ''}`}>
-      <div className="metric-top">
-        <span className="metric-icon">{icon}</span>
-        <ArrowUpRight size={13} />
-      </div>
-      <strong className="metric-value">{value}</strong>
-      <p>{label}</p>
-      <span className="metric-foot">{foot}</span>
-    </article>
-  );
-}
