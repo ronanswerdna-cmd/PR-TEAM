@@ -1,4 +1,4 @@
-﻿package com.prteam.bot;
+package com.prteam.bot;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
