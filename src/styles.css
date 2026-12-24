@@ -118,4 +118,97 @@ button { transition: background .15s, border-color .15s; }
 @keyframes bootFill {
   from { width: 0%; }
   to { width: 100%; }
+ }
+        <footer className="page-footer">
+          <span>PR TEAM <span className="footer-divider">/</span> NATIVE ENGINE</span>
+          <span>créé par <strong>crypto mg</strong><ArrowDownLeft size={12} /></span>
+        </footer>
+      </main>
+    )}
+
+    <nav className="bottom-nav bottom-nav-4" aria-label="Navigation principale">
+      <div>
+        <button className={activeTab === 'console' ? 'nav-active' : ''} onClick={() => setActiveTab('console')}>
+          <SlidersHorizontal size={18} />
+          <span>Console</span>
+          {activeTab === 'console' && <span className="nav-indicator" />}
+        </button>
+        <button className={activeTab === 'prsocial' ? 'nav-active' : ''} onClick={() => setActiveTab('prsocial')}>
+          <Globe size={18} />
+          <span>PR.Social</span>
+          {activeTab === 'prsocial' && <span className="nav-indicator" />}
+        </button>
+        <button className={activeTab === 'instagram' ? 'nav-active' : ''} onClick={() => setActiveTab('instagram')}>
+          <Instagram size={18} />
+          <span>Instagram</span>
+          {activeTab === 'instagram' && <span className="nav-indicator" />}
+        </button>
+        <button className={activeTab === 'tutoriels' ? 'nav-active' : ''} onClick={() => setActiveTab('tutoriels')}>
+          <BookOpen size={18} />
+          <span>Guide</span>
+          {activeTab === 'tutoriels' && <span className="nav-indicator" />}
+        </button>
+      </div>
+    </nav>
+
+    {osd && (
+      <aside className="osd" aria-label="PR TEAM OSD">
+        <div className="osd-header">
+          <div>
+            <img className="osd-logo" src="/pr-team-logo.png" alt="Logo PR TEAM OSD" width={28} height={28} />
+            <span className="status-dot" />
+            <strong>PR TEAM <span>// OSD</span></strong>
+          </div>
+          <div>
+            {controls(true)}
+            <button className="icon-button" onClick={() => setOsd(false)} aria-label="Fermer l’OSD">
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+        <div className="osd-metrics">
+          <div>SOLDE<strong>${displayBalance}</strong></div>
+          <div>VÉRIF.<strong>{displayVerified}</strong></div>
+          <div>BOUCLE<strong>{displayCycle}/50</strong></div>
+          <div>TAUX<strong>{displayRate}%</strong></div>
+        </div>
+        <div className="osd-step">
+          <span>ÉTAPE : [{currentStepIdx + 1}/8]</span> {isNative ? nativeStats.stepTitle : active.title}
+          <span className="osd-state">{status}</span>
+        </div>
+        <div className="osd-target">
+          <Crosshair size={12} />CIBLE <span>pr.social/tasks</span><ExternalLink size={11} />
+        </div>
+        <div className="terminal-title">
+          <Terminal size={12} />JOURNAL TEMPS RÉEL<span>{isNative ? 'NATIF' : 'APERÇU'}</span>
+        </div>
+        <div className="terminal-log" ref={journal} role="log" aria-label="Journal temps réel">
+          {logs.map((log, i) => (
+            <div key={`${i}-${log.time}`}>
+              <time>{log.time}</time>
+              <span className={log.tag === 'OK' ? 'log-success' : 'log-tag'}>[{log.tag}]</span>
+              <span>{log.text}</span>
+            </div>
+          ))}
+        </div>
+        <div className="osd-footer">
+          <span className="tiny-dot" /> SESSION LOCALE <span>PR TEAM / v.2.0</span>
+        </div>
+      </aside>
+    )}
+  </div>;
+}
+
+function Metric({ icon, value, label, foot, success = false }: { icon: React.ReactNode; value: React.ReactNode; label: string; foot: string; success?: boolean }) {
+  return (
+    <article className={`metric-card ${success ? 'metric-success' : ''}`}>
+      <div className="metric-top">
+        <span className="metric-icon">{icon}</span>
+        <ArrowUpRight size={13} />
+      </div>
+      <strong className="metric-value">{value}</strong>
+      <p>{label}</p>
+      <span className="metric-foot">{foot}</span>
+    </article>
+  );
 }

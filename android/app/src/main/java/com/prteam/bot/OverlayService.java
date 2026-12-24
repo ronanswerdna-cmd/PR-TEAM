@@ -49,7 +49,7 @@ public class OverlayService extends Service {
         String channelId = "pr_bot_osd_channel";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
-                channelId, "PR BOT OSD", NotificationManager.IMPORTANCE_LOW
+                channelId, "PR TEAM OSD", NotificationManager.IMPORTANCE_LOW
             );
             NotificationManager manager = getSystemService(NotificationManager.class);
             if (manager != null) manager.createNotificationChannel(channel);
@@ -59,8 +59,8 @@ public class OverlayService extends Service {
             : new Notification.Builder(this);
 
         Notification notification = builder
-            .setContentTitle("PR BOT // OSD Actif")
-            .setContentText("Pilote d'automatisation pr.social en cours")
+            .setContentTitle("PR TEAM // OSD Actif")
+            .setContentText("Superposition de télémétrie active")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .build();
         startForeground(101, notification);
@@ -98,21 +98,28 @@ public class OverlayService extends Service {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView title = makeText("PR BOT // OSD", 11, "#F25C05", true);
+        TextView title = makeText("PR TEAM // OSD", 11, "#F25C05", true);
         LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         header.addView(title, titleLp);
 
         btnPauseResume = makeActionBtn("PAUSE", "#D97706");
         btnPauseResume.setOnClickListener(v -> {
-            BotState.isPaused = !BotState.isPaused;
-            BotState.addLog(BotState.isPaused ? "[SYS] Automatisation mise en pause." : "[SYS] Reprise de l'automatisation.");
+            if (BotEngineService.instance != null) {
+                BotEngineService.instance.pauseAutomation();
+            } else {
+                BotState.isPaused = !BotState.isPaused;
+            }
             updateUI();
         });
         header.addView(btnPauseResume);
 
         TextView btnStop = makeActionBtn("STOP", "#DC2626");
         btnStop.setOnClickListener(v -> {
-            BotState.reset();
+            if (BotEngineService.instance != null) {
+                BotEngineService.instance.stopAutomation();
+            } else {
+                BotState.reset();
+            }
             stopSelf();
         });
         header.addView(btnStop);
@@ -124,7 +131,7 @@ public class OverlayService extends Service {
         statsRow.setOrientation(LinearLayout.HORIZONTAL);
         statsRow.setPadding(0, 12, 0, 12);
 
-        tvGains = makeText("GAINS\n$0.0000", 10, "#10B981", true);
+        tvGains = makeText("SOLDE\n$0.00", 10, "#10B981", true);
         tvVerif = makeText("VÉRIF.\n0", 10, "#F3F4F6", true);
         tvBoucle = makeText("BOUCLE\n0/50", 10, "#F25C05", true);
         tvTaux = makeText("TAUX\n0%", 10, "#F3F4F6", true);
@@ -206,9 +213,9 @@ public class OverlayService extends Service {
 
     private void updateUI() {
         if (tvGains == null) return;
-        tvGains.setText(String.format(Locale.US, "GAINS\n$%.4f", BotState.earnings));
+        tvGains.setText(String.format(Locale.US, "SOLDE\n$%.4f", BotState.currentBalance));
         tvVerif.setText("VÉRIF.\n" + BotState.verifiedCount);
-        tvBoucle.setText("BOUCLE\n" + BotState.verifiedCount + "/" + BotState.maxLoops);
+        tvBoucle.setText("BOUCLE\n" + (BotState.verifiedCount % BotState.maxLoops) + "/" + BotState.maxLoops);
         tvTaux.setText("TAUX\n" + BotState.getSuccessRate() + "%");
 
         tvStep.setText(BotState.isPaused
