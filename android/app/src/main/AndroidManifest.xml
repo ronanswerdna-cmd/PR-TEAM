@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <manifest xmlns:android="http://android.com">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -31,14 +31,12 @@
             </intent-filter>
         </activity>
 
-        <!-- Moteur Double WebView en arrière-plan -->
         <service
             android:name=".BotEngineService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- Fenêtre flottante PR TEAM // OSD -->
         <service
             android:name=".OverlayService"
             android:enabled="true"
